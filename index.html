@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Contact QR Code Generator</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        /* Modern Font Stack and Reset */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            margin: 0;
+            padding: 40px 20px;
+            background-color: #eef2f7; /* Light background */
+            color: #333;
+        }
+
+        /* Container for Main Layout */
+        .main-wrapper {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        /* Header Styling */
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #1e3a8a; /* Deep Blue */
+        }
+        
+        /* Two-Column Layout */
+        .container {
+            display: flex;
+            gap: 30px;
+        }
+
+        /* Card Styling for Input and Output */
+        .card {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            flex: 1;
+        }
+
+        /* Input Form Specific Styles */
+        .input-form {
+            display: flex;
+            flex-direction: column;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600; /* Semi-bold labels */
+            color: #4b5563; /* Darker gray for labels */
+        }
+        
+        /* Grouping for +91 prefix */
+        .input-group {
+            display: flex;
+            margin-bottom: 20px;
+        }
+        .country-code {
+            padding: 12px 10px;
+            background-color: #f1f5f9; /* Light gray background for prefix */
+            border: 1px solid #d1d5db;
+            border-right: none;
+            border-radius: 8px 0 0 8px;
+            color: #6b7280;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+        
+        input[type="text"], input[type="tel"] {
+            width: 98%;
+            padding: 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        
+        /* Specific styling for the prefixed input field */
+        #mobile1 {
+            width: 100%;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 0; /* Removed bottom margin from specific input */
+        }
+        
+        /* General input styling adjustments */
+        input[type="text"]:not(#mobile1) {
+            margin-bottom: 20px;
+        }
+
+        /* Focus Effect */
+        input[type="text"]:focus, input[type="tel"]:focus {
+            border-color: #3b82f6; /* Blue border on focus */
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+            outline: none;
+        }
+        /* Focus effect on input-group should highlight both parts */
+        .input-group:focus-within .country-code {
+            border-color: #3b82f6;
+            background-color: #e0f2fe; /* Subtle highlight */
+        }
+
+        /* Button Styling */
+        #createButton {
+            padding: 12px 20px;
+            background-color: #3b82f6; /* Primary Blue */
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: background-color 0.3s, transform 0.1s;
+            margin-top: 10px;
+        }
+        #createButton:hover {
+            background-color: #2563eb; /* Darker Blue on hover */
+        }
+
+        /* QR Output Specific Styles */
+        .qr-output {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        #qrcode {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #ffffff; 
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+        }
+        #downloadLink {
+            display: none; 
+            text-decoration: none;
+            margin-top: 25px;
+            padding: 12px 25px;
+            background-color: #10b981; /* Success Green */
+            color: white;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        #downloadLink:hover {
+            background-color: #059669; 
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 10px;
+            font-size: 0.85em;
+            color: #6b7280; /* Subtle text color */
+        }
+
+        /* Responsive adjustments for smaller screens */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            .card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-wrapper">
+    <header>
+        <h1>📄 Professional Contact vCard QR Code Generator</h1>
+    </header>
+
+    <div class="container">
+        <div class="card input-form">
+            <h3>Enter Contact Details</h3>
+            
+            <label for="name">Name (Required):</label>
+            <input type="text" id="name" placeholder="Abhishek Maheshwari" required>
+
+            <label for="title">Work Designation (Optional):</label>
+            <input type="text" id="title" placeholder="Software Engineer / Marketing Manager">
+
+            <label for="company">Company (Optional):</label>
+            <input type="text" id="company" placeholder="Example Technologies Pvt. Ltd.">
+
+            <label for="mobile1">Mobile No. (1) (Required - 10 Digits Only):</label>
+            <div class="input-group">
+                <span class="country-code">+91</span>
+                <input type="tel" id="mobile1" placeholder="9988776655" required maxlength="10">
+            </div>
+            
+            <label for="mobile2">Mobile No. (2) (Optional):</label>
+            <input type="tel" id="mobile2" placeholder="Secondary Phone Number">
+            
+            <label for="email">Email ID (Optional):</label>
+            <input type="text" id="email" placeholder="abhishek@company.com">
+            
+            <label for="linkedin">LinkedIn Profile URL (Optional):</label>
+            <input type="text" id="linkedin" placeholder="e.g., https://www.linkedin.com/in/abhishek-m/">
+            
+            <label for="website">Website / Portfolio URL (Optional):</label>
+            <input type="text" id="website" placeholder="e.g., https://www.abhishek-maheshwari.com">
+
+            <label for="address">Address (Optional):</label>
+            <input type="text" id="address" placeholder="123 Main St, Mumbai, Maharashtra 400001">
+            
+            <button id="createButton" onclick="generateQRCode()">Generate QR Code</button>
+        </div>
+
+        <div class="card qr-output">
+            <h3>Your Generated QR Code</h3>
+            <p>Fill in the details and click 'Generate' to see your personalized vCard.</p>
+            <div id="qrcode"></div>
+            <a id="downloadLink" href="#" download="abhishek_maheshwari_vcard.png">Download PNG Image</a>
+        </div>
+    </div>
+
+    <div class="footer">
+        Built by **Abhishek Maheshwari** 💼
+    </div>
+</div>
+
+<script>
+    var qrCodeInstance = null; 
+
+    function generateQRCode() {
+        const name = document.getElementById('name').value.trim();
+        const title = document.getElementById('title').value.trim(); // New variable: title
+        const company = document.getElementById('company').value.trim(); // New variable: company
+        let mobile1 = document.getElementById('mobile1').value.trim();
+        const mobile2 = document.getElementById('mobile2').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const linkedin = document.getElementById('linkedin').value.trim();
+        const website = document.getElementById('website').value.trim();
+        const address = document.getElementById('address').value.trim();
+
+        if (!name || !mobile1) {
+            alert("Please enter Name and Mobile No. (1). These fields are required.");
+            return;
+        }
+
+        // Prepend +91 to the 10-digit number and enforce validation
+        if (mobile1.length === 10 && /^\d{10}$/.test(mobile1)) {
+            mobile1 = '+91' + mobile1;
+        } else if (mobile1.length !== 10 && !mobile1.startsWith('+')) {
+            alert("Please enter a valid 10-digit mobile number for Mobile No. (1).");
+            return;
+        }
+
+        // --- vCard 3.0 Format Construction ---
+        let vcard = "BEGIN:VCARD\n";
+        vcard += "VERSION:3.0\n";
+        vcard += `FN:${name}\n`;
+        const nameParts = name.split(' ');
+        const lastName = nameParts.length > 1 ? nameParts[nameParts.length - 1] : name;
+        const firstName = nameParts.length > 1 ? nameParts.slice(0, nameParts.length - 1).join(' ') : '';
+        vcard += `N:${lastName};${firstName};;;\n`; 
+        
+        // New Field: Title/Designation
+        if (title) {
+            vcard += `TITLE:${title}\n`;
+        }
+
+        // New Field: Organization/Company
+        if (company) {
+            vcard += `ORG:${company}\n`;
+        }
+
+        vcard += `TEL;TYPE=CELL,PREF:${mobile1}\n`;
+        
+        if (mobile2) {
+            vcard += `TEL;TYPE=CELL:${mobile2}\n`;
+        }
+        
+        if (email) {
+            vcard += `EMAIL:${email}\n`;
+        }
+        
+        if (website) {
+            vcard += `URL:${website}\n`;
+        }
+        
+        if (linkedin) {
+            vcard += `X-SOCIALPROFILE;TYPE=LinkedIn:${linkedin}\n`;
+        }
+        
+        // Address
+        if (address) {
+             // ADR format: ;;Street;City;State;Zip;Country
+             vcard += `ADR;TYPE=WORK:;;${address};;;;\n`;
+        }
+
+        vcard += "END:VCARD";
+        // ----------------------------------------
+        
+        // Clear previous QR code and message
+        document.getElementById('qrcode').innerHTML = "";
+        document.querySelector('.qr-output p').style.display = 'none';
+
+        // Create new QR Code instance
+        qrCodeInstance = new QRCode(document.getElementById("qrcode"), {
+            text: vcard,
+            width: 256,
+            height: 256,
+            colorDark : "#000000",
+            colorLight : "#ffffff",
+            correctLevel : QRCode.CorrectLevel.H 
+        });
+
+        // Set up the download link
+        setTimeout(() => {
+            const canvas = document.querySelector('#qrcode canvas');
+            if (canvas) {
+                const imgData = canvas.toDataURL("image/png");
+                const downloadLink = document.getElementById('downloadLink');
+                downloadLink.href = imgData;
+                downloadLink.style.display = 'inline-block';
+                downloadLink.setAttribute('download', `${name.replace(/\s/g, '_').toLowerCase()}_vcard.png`);
+            }
+        }, 300); 
+    }
+</script>
+
+</body>
+</html>
